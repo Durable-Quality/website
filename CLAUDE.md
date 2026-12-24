@@ -27,7 +27,7 @@ See `AGENTS.md`: this is Next.js 16 (with React 19) and **differs from training 
 
 ## Architecture
 
-Single-page marketing site for the Durable Quality studio (products: Burn, OmniLens, SpecProof).
+Single-page marketing site for the Durable Quality studio (products: Burn, OmniLens, SpecProof, Port, Trio, Skill Catalog).
 
 - `app/page.tsx` — the entire landing page. Each section (Hero, Ticker, Products, Contact) is a local component in this one file, with its content defined as a module-level array (`products`, `productCards`) directly above its component. Edit content by editing those arrays, not by rewriting JSX.
 - `components/site/` — site-level composites (header, footer, logo).

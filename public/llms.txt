@@ -1,6 +1,6 @@
 # Durable Quality
 
-> An independent software studio building Burn, OmniLens, and SpecProof. Quality assured software, built through a different lens.
+> An independent software studio building Burn, OmniLens, SpecProof, Port, Trio, and Skill Catalog. Quality assured software, built through a different lens.
 
 ## Durable Testing
 
@@ -12,3 +12,6 @@
 - [Burn](https://burnusage.xyz/): a macOS menu bar app that tracks Claude sessions and weekly limits in real time.
 - [OmniLens](https://www.omnilens.xyz/): an open-source dashboard for GitHub Actions: success rates, runtimes, and stability trends across every repository.
 - [SpecProof](https://specproofoss.vercel.app/): audits every OpenAPI operation against real test assertions, and fails the build when coverage drifts.
+- [Port](https://github.com/Hiccup-za/port-releases): a free macOS menu bar app that lists every open port and the project, database, container or app behind it.
+- Trio (coming soon): shows your local app on desktop, mobile and tablet, side by side.
+- Skill Catalog (coming soon): a local web app that shows every Claude Code skill on your machine, what's wrong with it, and what changed.

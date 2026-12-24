@@ -18,8 +18,8 @@ function SiteHeader() {
         <div className="flex items-center gap-3">
           {/* A plain anchor, not next/link: /durable-testing is the static Durable Testing
               guide in public/durable-testing, not a route of this app. Hidden on phones,
-              where the header has no room; the footer link and the landing
-              section still reach it there. */}
+              where the header has no room; the landing section still
+              reaches it there. */}
           <Button
             size="sm"
             variant="outline"
