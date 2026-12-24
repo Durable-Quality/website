@@ -174,11 +174,12 @@ const productCards = [
     description:
       "Proof that your tests cover your spec. Audits every OpenAPI operation against real test assertions, and fails the build when coverage drifts.",
   },
+  // Port, Trio and Skill Catalog aren't public yet, so they have no `href` and
+  // render as plain cards. Add one, and change the badge, when they go live.
   {
     logo: { src: "/port.png", zoom: "" },
     title: "Port",
-    href: "https://github.com/Hiccup-za/port-releases",
-    badge: "Download",
+    badge: "Coming Soon",
     // Port's brand accent: the light blue at the top of its icon #48cae4
     accent: {
       box: "border-[#48cae4]/40",
@@ -189,8 +190,6 @@ const productCards = [
     description:
       "Every port open on your Mac, and what it's from. A free menu bar app that names the project, database, container or app behind each one.",
   },
-  // Trio and Skill Catalog have no public page yet, so they have no `href` and
-  // render as plain cards. Add one, and change the badge, when they go live.
   {
     logo: { src: "/trio-orange.svg", zoom: "" },
     title: "Trio",

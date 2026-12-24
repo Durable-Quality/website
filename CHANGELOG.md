@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.1] - 2026-12-24
+
+### Changed
+- Port is now marked as coming soon, with no download link.
+
 ## [0.6.0] - 2026-12-24
 
 ### Added
