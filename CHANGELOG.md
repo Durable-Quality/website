@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.2] - 2026-12-24
+
+### Changed
+- Trio's description now says more information is coming soon.
+
 ## [0.6.1] - 2026-12-24
 
 ### Changed

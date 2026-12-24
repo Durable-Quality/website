@@ -201,8 +201,7 @@ const productCards = [
       arrow: "text-[#ff7033]",
       badge: "border-[#ff7033]/40 text-[#ff7033]",
     },
-    description:
-      "Your local app on desktop, mobile and tablet, side by side. Scroll or click a link in one view and the others follow.",
+    description: "More information coming soon.",
   },
   {
     logo: { src: "/skill-catalog.png", zoom: "" },
