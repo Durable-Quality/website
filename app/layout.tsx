@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://durableqa.xyz"),
   title: "Durable Quality",
   description:
-    "An independent software studio building Burn, OmniLens, and SpecProof. Quality assured software, built through a different lens.",
+    "An independent software studio building Burn, OmniLens, SpecProof, Port, Trio, and Skill Catalog. Quality assured software, built through a different lens.",
   openGraph: {
     title: "Durable Quality",
     images: ["/icon.png"],

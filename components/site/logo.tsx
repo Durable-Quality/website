@@ -15,11 +15,12 @@ import { cn } from "@/lib/utils"
 */
 function LogoMark({
   className,
-  sizes = "24px",
+  sizes = "34px",
   loading,
 }: {
   className?: string
-  /** Rendered width, for next/image's srcset; pass the largest breakpoint. */
+  /** Rendered width times 1.4, since the crop draws the image that much larger
+      than its tile. Pass less and the logo comes out blurry. */
   sizes?: string
   /** "eager" for any instance above the fold; the hero one is the LCP. */
   loading?: "eager" | "lazy"

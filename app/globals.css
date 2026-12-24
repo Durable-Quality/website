@@ -138,8 +138,9 @@
   }
 }
 
+/* The duration is set in app/page.tsx, from the loop's length. */
 @utility animate-ticker {
-  animation: ticker 48s linear infinite;
+  animation: ticker 28s linear infinite;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;

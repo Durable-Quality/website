@@ -31,25 +31,9 @@ export default function Page() {
   )
 }
 
-function Crosshair({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "absolute font-mono text-sm text-muted-foreground/60 select-none",
-        className
-      )}
-    >
-      +
-    </span>
-  )
-}
-
 function Hero() {
   return (
     <section className="relative overflow-hidden border-b">
-      <Crosshair className="top-6 left-6" />
-      <Crosshair className="top-6 right-6" />
       <div className="relative grid items-center gap-10 px-6 pt-20 pb-16 md:px-10 md:pt-28 md:pb-24 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div className="flex max-w-2xl flex-col items-start gap-8">
           <h1 className="font-heading text-4xl leading-[1.08] font-bold tracking-[-0.03em] text-balance md:text-6xl">
@@ -61,16 +45,11 @@ function Hero() {
           </p>
         </div>
         {/* Centered above the headline on small screens, beside it from `lg`
-            up; `w-fit` keeps the crosshairs hugging the mark instead of
-            stretching to the full column width on mobile. */}
-        <div className="relative order-first mx-auto w-fit p-8 lg:order-none lg:mx-0 lg:p-12">
-          <Crosshair className="top-0 left-0" />
-          <Crosshair className="top-0 right-0" />
-          <Crosshair className="bottom-0 left-0" />
-          <Crosshair className="right-0 bottom-0" />
+            up. */}
+        <div className="order-first mx-auto w-fit p-8 lg:order-none lg:mx-0 lg:p-12">
           <LogoMark
             className="size-40 md:size-56 lg:size-72 xl:size-80"
-            sizes="320px"
+            sizes="(min-width: 1024px) 448px, 314px"
             loading="eager"
           />
         </div>
@@ -85,20 +64,36 @@ const products = [
   { name: "Burn", logo: { src: "/burn.png", zoom: "" } },
   { name: "OmniLens", logo: { src: "/omnilens.png", zoom: "scale-140" } },
   { name: "SpecProof", logo: { src: "/SpecProof.png", zoom: "scale-165" } },
+  { name: "Port", logo: { src: "/port.png", zoom: "" } },
+  { name: "Trio", logo: { src: "/trio-orange.svg", zoom: "" } },
+  { name: "Skill Catalog", logo: { src: "/skill-catalog.png", zoom: "" } },
 ]
+
+// Firefox draws the logos on whole pixels only, so any speed that isn't a whole
+// pixel per frame looks jerky. 60px a second is exactly one per frame at 60Hz;
+// the loop's length is set, not measured, so it stays exact as products change.
+const tickerLoop = products.length * 2 * 140
+const tickerSeconds = tickerLoop / 60
 
 function Ticker() {
   return (
     <section className="overflow-hidden border-b py-4" aria-hidden="true">
-      <div className="flex w-max animate-ticker">
+      <div
+        className="flex w-max animate-ticker"
+        style={{ animationDuration: `${tickerSeconds}s` }}
+      >
         {[0, 1].map((copy) => (
-          <ul key={copy} className="flex items-center gap-12 pr-12">
-            {[0, 1, 2].map((repeat) =>
+          <ul
+            key={copy}
+            className="flex shrink-0 items-center justify-around"
+            style={{ width: tickerLoop }}
+          >
+            {[0, 1].map((repeat) =>
               products.map((product) => (
                 <li
                   key={`${repeat}-${product.name}`}
-                  // Tight gap inside the pair; the `gap-12` on the list is
-                  // what separates one product from the next.
+                  // Tight gap inside the pair; `justify-around` on the list
+                  // is what separates one product from the next.
                   className="flex items-center gap-3 text-muted-foreground"
                 >
                   <span className="size-5 overflow-hidden rounded-sm border">
@@ -129,7 +124,7 @@ function Ticker() {
 
 // Each product's logo is an opaque square PNG that carries its own
 // background, so it fills the tile rather than sitting on a tinted box.
-// `zoom` crops the dead padding baked into the source art, so all three
+// `zoom` crops the dead padding baked into the source art, so all the
 // marks read at roughly the same visual weight.
 const productCards = [
   {
@@ -179,6 +174,51 @@ const productCards = [
     description:
       "Proof that your tests cover your spec. Audits every OpenAPI operation against real test assertions, and fails the build when coverage drifts.",
   },
+  {
+    logo: { src: "/port.png", zoom: "" },
+    title: "Port",
+    href: "https://github.com/Hiccup-za/port-releases",
+    badge: "Download",
+    // Port's brand accent: the light blue at the top of its icon #48cae4
+    accent: {
+      box: "border-[#48cae4]/40",
+      card: "group-hover:ring-[#48cae4]/60",
+      arrow: "text-[#48cae4]",
+      badge: "border-[#48cae4]/40 text-[#48cae4]",
+    },
+    description:
+      "Every port open on your Mac, and what it's from. A free menu bar app that names the project, database, container or app behind each one.",
+  },
+  // Trio and Skill Catalog have no public page yet, so they have no `href` and
+  // render as plain cards. Add one, and change the badge, when they go live.
+  {
+    logo: { src: "/trio-orange.svg", zoom: "" },
+    title: "Trio",
+    badge: "Coming Soon",
+    // Trio's brand accent: the orange of its logo #ff7033
+    accent: {
+      box: "border-[#ff7033]/40",
+      card: "group-hover:ring-[#ff7033]/60",
+      arrow: "text-[#ff7033]",
+      badge: "border-[#ff7033]/40 text-[#ff7033]",
+    },
+    description:
+      "Your local app on desktop, mobile and tablet, side by side. Scroll or click a link in one view and the others follow.",
+  },
+  {
+    logo: { src: "/skill-catalog.png", zoom: "" },
+    title: "Skill Catalog",
+    badge: "Coming Soon",
+    // Skill Catalog's brand accent: blue #3b82f6
+    accent: {
+      box: "border-[#3b82f6]/40",
+      card: "group-hover:ring-[#3b82f6]/60",
+      arrow: "text-[#3b82f6]",
+      badge: "border-[#3b82f6]/40 text-[#3b82f6]",
+    },
+    description:
+      "Every skill you have, checked. A local web app that shows each Claude Code skill on your machine, what's wrong with it, and what changed.",
+  },
 ]
 
 function Products() {
@@ -189,12 +229,10 @@ function Products() {
     >
       <div className="mb-12 flex flex-col gap-4">
         <h2 className="font-heading text-3xl font-bold tracking-[-0.02em] md:text-4xl">
-          Three tools.
-          <br className="md:hidden" /> One standard.
+          Durable Tools
         </h2>
         <p className="text-base leading-relaxed text-pretty text-muted-foreground">
-          Tools that make the invisible parts of engineering visible. Take
-          control of your usage limits, workflow health and test coverage.
+          Software for developers, held to the standard in our name.
         </p>
       </div>
       <div className="grid gap-6 md:grid-cols-3">
@@ -275,7 +313,8 @@ function Products() {
               {card}
             </a>
           ) : (
-            <div key={product.title} className="group h-full">
+            // No `group`: the hover ring is the cue that a card is a link.
+            <div key={product.title} className="h-full">
               {card}
             </div>
           )
@@ -512,25 +551,18 @@ function Substack() {
 
 function Contact() {
   return (
-    <section
-      id="contact"
-      className="relative scroll-mt-16 px-6 py-24 md:px-10 md:py-32"
-    >
-      <Crosshair className="top-6 left-6" />
-      <Crosshair className="top-6 right-6" />
-      <Crosshair className="bottom-6 left-6" />
-      <Crosshair className="right-6 bottom-6" />
+    <section id="contact" className="scroll-mt-16 px-6 py-24 md:px-10 md:py-32">
       {/* No `max-w-2xl` here: it wrapped the headline at every width. The logo
           and buttons are centered regardless. */}
       <div className="mx-auto flex flex-col items-center gap-8 text-center">
-        <LogoMark className="size-20 md:size-24" sizes="96px" />
+        <LogoMark className="size-20 md:size-24" sizes="135px" />
         {/* The heading's width is a fixed multiple of its font size, so
             scaling with `vw` keeps it on one line at a steady share of the section's
             inner width, and the `clamp` ceiling stops it growing once `main`
             hits `max-w-6xl`. It still wraps to two balanced lines on phones,
             where a single line would be unreadably small. */}
         <h2 className="font-heading text-[clamp(1.875rem,5vw,3.75rem)] font-bold tracking-[-0.02em] text-balance">
-          Build with confidence.
+          Built with confidence.
         </h2>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Button

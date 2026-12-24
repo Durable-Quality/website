@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.6.0] - 2026-12-24
+
+### Added
+- Port, Trio and Skill Catalog on the landing page and in `llms.txt`.
+
+### Changed
+- The tools section is now headed "Durable Tools", with new text.
+- The contact heading now reads "Built with confidence."
+
+### Fixed
+- Jerky product ticker in Firefox-based browsers.
+- Blurry logo in the hero and contact sections.
+
+### Removed
+- The crosshairs in the hero and contact sections.
+- The Durable Testing link in the footer.
+
 ## [0.5.1] - 2026-10-07
 
 ### Changed
